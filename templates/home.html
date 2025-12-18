@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Home - NutriGuide-Ai{% endblock %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="hero-content">
+        <h1 class="hero-title">Welcome to NutriGuide-Ai</h1>
+        <p class="hero-subtitle">Your intelligent health and nutrition companion</p>
+        <p class="hero-description">
+            Get personalized calorie predictions and diet recommendations powered by advanced machine learning. 
+            Make informed decisions about your health and nutrition with AI-driven insights.
+        </p>
+        <div class="hero-buttons">
+            <a href="{{ url_for('calorie_prediction') }}" class="btn btn-primary">Calorie Prediction</a>
+            <a href="{{ url_for('diet_recommendation') }}" class="btn btn-secondary">Diet Recommendation</a>
+        </div>
+    </div>
+</div>
+
+<div class="features-section">
+    <div class="container">
+        <h2 class="section-title">Features</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🔥</div>
+                <h3 class="feature-title">Calorie Prediction</h3>
+                <p class="feature-description">
+                    Predict your daily calorie needs based on your age, gender, work type, sleep patterns, and height. 
+                    Get accurate estimates to help you maintain a healthy lifestyle.
+                </p>
+                <a href="{{ url_for('calorie_prediction') }}" class="feature-link">Try it now →</a>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🥗</div>
+                <h3 class="feature-title">Diet Recommendation</h3>
+                <p class="feature-description">
+                    Receive personalized diet recommendations tailored to your body metrics, activity level, and health goals. 
+                    Get meal plans designed just for you.
+                </p>
+                <a href="{{ url_for('diet_recommendation') }}" class="feature-link">Get started →</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="info-section">
+    <div class="container">
+        <h2 class="section-title">How It Works</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Enter Your Information</h3>
+                <p>Provide your basic health and lifestyle information through our simple forms.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>AI Analysis</h3>
+                <p>Our advanced machine learning models analyze your data to provide accurate predictions.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Get Results</h3>
+                <p>Receive personalized calorie predictions and diet recommendations instantly.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

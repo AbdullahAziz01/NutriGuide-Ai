@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+
+{% block title %}Diet Recommendation - NutriGuide-Ai{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1 class="page-title">Diet Recommendation</h1>
+        <p class="page-subtitle">Get personalized diet recommendations based on your profile</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="form-container">
+        <form method="POST" action="{{ url_for('diet_recommendation') }}" class="prediction-form">
+            <div class="form-group">
+                <label for="Age" class="form-label">Age <span class="required">*</span></label>
+                <input 
+                    type="number" 
+                    id="Age" 
+                    name="Age" 
+                    class="form-input" 
+                    placeholder="Enter your age (years)"
+                    min="1" 
+                    max="120"
+                    value="{{ form_data.Age if form_data else '' }}"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="Gender" class="form-label">Gender <span class="required">*</span></label>
+                <select id="Gender" name="Gender" class="form-input" required>
+                    <option value="">Select Gender</option>
+                    <option value="Male" {% if form_data and form_data.Gender == 'Male' %}selected{% endif %}>Male</option>
+                    <option value="Female" {% if form_data and form_data.Gender == 'Female' %}selected{% endif %}>Female</option>
+                    <option value="Other" {% if form_data and form_data.Gender == 'Other' %}selected{% endif %}>Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="Height_m" class="form-label">Height (meters) <span class="required">*</span></label>
+                <input 
+                    type="number" 
+                    id="Height_m" 
+                    name="Height_m" 
+                    class="form-input" 
+                    placeholder="Enter height in meters (e.g., 1.75)"
+                    min="0.5" 
+                    max="3.0" 
+                    step="0.01"
+                    value="{{ form_data.Height_m if form_data else '' }}"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="Weight_kg" class="form-label">Weight (kg) <span class="required">*</span></label>
+                <input 
+                    type="number" 
+                    id="Weight_kg" 
+                    name="Weight_kg" 
+                    class="form-input" 
+                    placeholder="Enter weight in kilograms"
+                    min="20" 
+                    max="300" 
+                    step="0.1"
+                    value="{{ form_data.Weight_kg if form_data else '' }}"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="Activity_Level" class="form-label">Activity Level <span class="required">*</span></label>
+                <select id="Activity_Level" name="Activity_Level" class="form-input" required>
+                    <option value="">Select Activity Level</option>
+                    <option value="Sedentary" {% if form_data and form_data.Activity_Level == 'Sedentary' %}selected{% endif %}>Sedentary (little or no exercise)</option>
+                    <option value="Lightly Active" {% if form_data and form_data.Activity_Level == 'Lightly Active' %}selected{% endif %}>Lightly Active (light exercise 1-3 days/week)</option>
+                    <option value="Moderately Active" {% if form_data and form_data.Activity_Level == 'Moderately Active' %}selected{% endif %}>Moderately Active (moderate exercise 3-5 days/week)</option>
+                    <option value="Very Active" {% if form_data and form_data.Activity_Level == 'Very Active' %}selected{% endif %}>Very Active (hard exercise 6-7 days/week)</option>
+                    <option value="Extremely Active" {% if form_data and form_data.Activity_Level == 'Extremely Active' %}selected{% endif %}>Extremely Active (very hard exercise, physical job)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="Goal" class="form-label">Goal <span class="required">*</span></label>
+                <select id="Goal" name="Goal" class="form-input" required>
+                    <option value="">Select Your Goal</option>
+                    <option value="Weight Loss" {% if form_data and form_data.Goal == 'Weight Loss' %}selected{% endif %}>Weight Loss</option>
+                    <option value="Weight Gain" {% if form_data and form_data.Goal == 'Weight Gain' %}selected{% endif %}>Weight Gain</option>
+                    <option value="Maintain Weight" {% if form_data and form_data.Goal == 'Maintain Weight' %}selected{% endif %}>Maintain Weight</option>
+                    <option value="Muscle Gain" {% if form_data and form_data.Goal == 'Muscle Gain' %}selected{% endif %}>Muscle Gain</option>
+                    <option value="General Health" {% if form_data and form_data.Goal == 'General Health' %}selected{% endif %}>General Health</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="Sleep_Hours" class="form-label">Sleep Hours (per day) <span class="required">*</span></label>
+                <input 
+                    type="number" 
+                    id="Sleep_Hours" 
+                    name="Sleep_Hours" 
+                    class="form-input" 
+                    placeholder="Enter average sleep hours (0-24)"
+                    min="0" 
+                    max="24" 
+                    step="0.5"
+                    value="{{ form_data.Sleep_Hours if form_data else '' }}"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="Working_Type" class="form-label">Working Type <span class="required">*</span></label>
+                <select id="Working_Type" name="Working_Type" class="form-input" required>
+                    <option value="">Select Working Type</option>
+                    <option value="Government" {% if form_data and form_data.Working_Type == 'Government' %}selected{% endif %}>Government</option>
+                    <option value="Private" {% if form_data and form_data.Working_Type == 'Private' %}selected{% endif %}>Private</option>
+                    <option value="Self-employed" {% if form_data and form_data.Working_Type == 'Self-employed' %}selected{% endif %}>Self-employed</option>
+                    <option value="Student" {% if form_data and form_data.Working_Type == 'Student' %}selected{% endif %}>Student</option>
+                    <option value="Unemployed" {% if form_data and form_data.Working_Type == 'Unemployed' %}selected{% endif %}>Unemployed</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-submit">Get Diet Recommendation</button>
+        </form>
+
+        {% if recommendation %}
+        <div class="result-container">
+            <div class="result-card success">
+                <div class="result-header">
+                    <h2>Diet Recommendation</h2>
+                </div>
+                <div class="result-content">
+                    <div class="result-value">
+                        <span class="result-label">Recommended Diet Plan:</span>
+                        <div class="result-text">{{ recommendation }}</div>
+                    </div>
+                    <div class="result-info">
+                        <p>This recommendation is based on your personal information and health goals.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+

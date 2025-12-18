@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block title %}Calorie Prediction - NutriGuide-Ai{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1 class="page-title">Calorie Prediction</h1>
+        <p class="page-subtitle">Enter your information to predict your daily calorie needs</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="form-container">
+        <form method="POST" action="{{ url_for('calorie_prediction') }}" class="prediction-form">
+            <div class="form-group">
+                <label for="ID" class="form-label">ID <span class="optional">(Optional)</span></label>
+                <input 
+                    type="text" 
+                    id="ID" 
+                    name="ID" 
+                    class="form-input" 
+                    placeholder="Enter your ID (optional)"
+                    value="{{ form_data.ID if form_data else '' }}"
+                >
+                <small class="form-help">ID is optional and not used for prediction calculations</small>
+            </div>
+
+            <div class="form-group">
+                <label for="Age" class="form-label">Age <span class="required">*</span></label>
+                <input 
+                    type="number" 
+                    id="Age" 
+                    name="Age" 
+                    class="form-input" 
+                    placeholder="Enter your age (years)"
+                    min="1" 
+                    max="120"
+                    value="{{ form_data.Age if form_data else '' }}"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="Gender" class="form-label">Gender <span class="required">*</span></label>
+                <select id="Gender" name="Gender" class="form-input" required>
+                    <option value="">Select Gender</option>
+                    <option value="Male" {% if form_data and form_data.Gender == 'Male' %}selected{% endif %}>Male</option>
+                    <option value="Female" {% if form_data and form_data.Gender == 'Female' %}selected{% endif %}>Female</option>
+                    <option value="Other" {% if form_data and form_data.Gender == 'Other' %}selected{% endif %}>Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="Working_Type" class="form-label">Working Type <span class="required">*</span></label>
+                <select id="Working_Type" name="Working_Type" class="form-input" required>
+                    <option value="">Select Working Type</option>
+                    <option value="Government" {% if form_data and form_data.Working_Type == 'Government' %}selected{% endif %}>Government</option>
+                    <option value="Private" {% if form_data and form_data.Working_Type == 'Private' %}selected{% endif %}>Private</option>
+                    <option value="Self-employed" {% if form_data and form_data.Working_Type == 'Self-employed' %}selected{% endif %}>Self-employed</option>
+                    <option value="Student" {% if form_data and form_data.Working_Type == 'Student' %}selected{% endif %}>Student</option>
+                    <option value="Unemployed" {% if form_data and form_data.Working_Type == 'Unemployed' %}selected{% endif %}>Unemployed</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="Sleep_Hours" class="form-label">Sleep Hours (per day) <span class="required">*</span></label>
+                <input 
+                    type="number" 
+                    id="Sleep_Hours" 
+                    name="Sleep_Hours" 
+                    class="form-input" 
+                    placeholder="Enter average sleep hours (0-24)"
+                    min="0" 
+                    max="24" 
+                    step="0.5"
+                    value="{{ form_data.Sleep_Hours if form_data else '' }}"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="Height_m" class="form-label">Height (meters) <span class="required">*</span></label>
+                <input 
+                    type="number" 
+                    id="Height_m" 
+                    name="Height_m" 
+                    class="form-input" 
+                    placeholder="Enter height in meters (e.g., 1.75)"
+                    min="0.5" 
+                    max="3.0" 
+                    step="0.01"
+                    value="{{ form_data.Height_m if form_data else '' }}"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-submit">Predict Calories</button>
+        </form>
+
+        {% if prediction %}
+        <div class="result-container">
+            <div class="result-card success">
+                <div class="result-header">
+                    <h2>Prediction Result</h2>
+                </div>
+                <div class="result-content">
+                    <div class="result-value">
+                        <span class="result-label">Predicted Daily Calories:</span>
+                        <span class="result-number">{{ prediction }} kcal</span>
+                    </div>
+                    <div class="result-info">
+                        <p>This is an estimate of your daily calorie needs based on the information provided.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
